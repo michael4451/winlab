@@ -1,0 +1,1 @@
+{"name":"winlab","type":"module","private":true,"scripts":{"test":"node tests/run.mjs","stamp":"node tools/stamp.mjs"}}
