@@ -107,14 +107,14 @@ function reference() {
   const draw = () => {
     const q = inp.value.trim().toLowerCase(); const hit = q ? all.filter(c => [c.name, c.syn, ...(alias.get(c.name) || []).filter(a => a === q)].some(t => t.toLowerCase().includes(q))) : all;
     const ls = q.length > 1 ? lessons.filter(l => (l.title + ' ' + l.body).toLowerCase().includes(q)).slice(0, 12) : [];
-    const snip = l => { const t = l.body.replace(/```\w*/g, ' ').replace(/[`*|>]+/g, ' ').replace(/\s+/g, ' '), p = t.toLowerCase().indexOf(q); return p < 0 ? '' : '…' + t.slice(Math.max(0, p - 40), p + 70) + '…'; };
+    const snip = l => { const t = l.body.replace(/```\w*/g, ' ').replace(/[`*|>]+|-{3,}/g, ' ').replace(/\s+/g, ' '), p = t.toLowerCase().indexOf(q); return p < 0 ? '' : '…' + t.slice(Math.max(0, p - 40), p + 70) + '…'; };
     const groups = new Map(); for (const c of hit) groups.set(c.group, [...(groups.get(c.group) || []), c]);
     $('#res').innerHTML = (ls.length ? `<h2>Lessons</h2><ul class="list">${ls.map(l => `<li><a href="#/l/${l.id}">${dot(S.done[l.id])}<span>${esc(l.title)}<small>${esc(snip(l))}</small></span></a></li>`).join('')}</ul>` : '') + [...groups].map(([g, cs]) => `<h2>${esc(g)}</h2>${cs.sort((a, b) => a.name.localeCompare(b.name)).map(row).join('')}`).join('') || '<p class="lead" style="margin-top:20px">Nothing found. Try a shorter word, such as "service" or "4625".</p>';
   };
   inp.oninput = draw; draw();
 }
 function settings() {
-  view(`<h1>Settings</h1><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">${[['', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => `<button type="button" data-theme-set="${v}" aria-pressed="${S.theme === v}">${t}</button>`).join('')}</div>
+  view(`<h1>Settings</h1><h2>Appearance</h2><div><div class="seg" role="group" aria-label="Theme">${[['', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => `<button type="button" data-theme-set="${v}" aria-pressed="${S.theme === v}">${t}</button>`).join('')}</div></div>
   <h2>Offline use</h2><p id="off">Checking…</p><p>On iPad, open this page in Safari, tap Share, then <strong>Add to Home Screen</strong>. The Home Screen app keeps its own progress, so install it before you start.</p>
   <h2>Your progress</h2><p>Progress is stored only on this device. Save a backup before you delete the app or clear Safari data.</p><div class="row"><button type="button" class="btn" id="exp">Save backup</button><button type="button" class="btn" id="imp">Restore backup</button><button type="button" class="btn" id="wipe">Erase progress</button></div><input type="file" id="file" accept=".json,application/json" hidden>
   <h2>About the lab PC</h2><p>LAB-PC is a simulation written for this course. It covers the commands taught here and many of their options, but not all of PowerShell. Processes, logs, addresses, file hashes and malware in it are invented. Practise on a real PC too.</p>`);
